@@ -1,0 +1,53 @@
+package com.example.mall.module.service;
+
+import com.example.mall.module.entity.Product;
+import com.example.mall.module.mapper.ProductMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+    @Autowired
+    private ProductMapper productMapper;
+
+    public List<Product> getAll(){
+        return productMapper.getAll();
+    }
+
+    public Product getById(Long id){
+        return productMapper.getById(id);
+    }
+
+    public int create(String coverImages,String name,float price,String productDesc,String specs){
+        Product product = new Product();
+        product.setCoverImages(coverImages);
+        product.setName(name);
+        product.setPrice(price);
+        product.setProductDesc(productDesc);
+        product.setSpecs(specs);
+        long now = System.currentTimeMillis() / 1000;
+        product.setCreateTime(now);
+        product.setUpdateTime(now);
+        product.setIsDeleted(0);
+        return productMapper.create(product);
+    }
+    public int update(Long id,String coverImages,String name,float price,String productDesc,String specs){
+        Product product = new Product();
+        product.setId(id);
+        product.setCoverImages(coverImages);
+        product.setName(name);
+        product.setPrice(price);
+        product.setProductDesc(productDesc);
+        product.setSpecs(specs);
+        long now = System.currentTimeMillis() / 1000;
+        product.setUpdateTime(now);
+        return productMapper.update(product);
+    }
+
+    public int delete( long id){
+        long now = System.currentTimeMillis() / 1000;
+        return productMapper.delete(id,now);
+    }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mall.module.mapper.ProductMapper">
+
+    <insert id="create">
+        INSERT INTO product (coverImages, name, price, productDesc, specs, create_time, update_time, is_deleted)
+        values (#{product.coverImages}, #{product.name}, #{product.price}, #{product.productDesc},
+                #{product.specs},
+                #{product.createTime},
+                #{product.updateTime},
+                #{product.isDeleted})
+    </insert>
+
+    <update id="update">
+        UPDATE product
+        SET coverImages = #{product.coverImages},
+            name        = #{product.name},
+            price       = #{product.price},
+            productDesc = #{product.productDesc},
+            specs       = #{product.specs},
+            update_time = #{product.updateTime}
+        WHERE id = #{product.id}
+    </update>
+
+    <delete id="delete">
+        update product
+        set is_deleted  = 1,
+            update_time = #{deleteTime}
+        where id = #{id}
+    </delete>
+</mapper>
