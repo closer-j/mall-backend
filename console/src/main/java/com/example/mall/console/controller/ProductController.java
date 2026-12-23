@@ -15,7 +15,8 @@ public class ProductController {
     public String create(@RequestParam("coverImages") String coverImages, @RequestParam("name") String name,
                          @RequestParam("price") Float price, @RequestParam("productDesc") String productDesc,
                          @RequestParam("specs") String specs) {
-        return 1 == productService.create(coverImages, name, price, productDesc, specs) ? "成功" : "失败";
+        Long productId = productService.create(coverImages, name, price, productDesc, specs);
+        return productId > 0 ? "自增id是：" + productId : "失败";
     }
 
     @RequestMapping("/product/update")

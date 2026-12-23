@@ -14,19 +14,23 @@
 
     <update id="update">
         UPDATE product
-        SET coverImages = #{product.coverImages},
-            name        = #{product.name},
-            price       = #{product.price},
-            productDesc = #{product.productDesc},
-            specs       = #{product.specs},
-            update_time = #{product.updateTime}
+        <set>
+            <if test="product.coverImages != null and product.coverImages != ''">coverImages = #{product.coverImages},
+            </if>
+            <if test="product.name != null and product.name != ''">name = #{product.name},</if>
+            <if test="product.price != null">price = #{product.price},</if>
+            <if test="product.productDesc != null and product.productDesc != ''">productDesc = #{product.productDesc},
+            </if>
+            <if test="product.specs != null and product.specs != ''">specs = #{product.specs},</if>
+            <if test="product.updateTime != null">update_time = #{product.updateTime},</if>
+        </set>
         WHERE id = #{product.id}
     </update>
 
-    <delete id="delete">
+    <update id="delete">
         update product
         set is_deleted  = 1,
             update_time = #{deleteTime}
         where id = #{id}
-    </delete>
+    </update>
 </mapper>

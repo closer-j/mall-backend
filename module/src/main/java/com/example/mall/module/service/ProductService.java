@@ -21,7 +21,7 @@ public class ProductService {
         return productMapper.getById(id);
     }
 
-    public int create(String coverImages, String name, Float price, String productDesc, String specs) {
+    public Long create(String coverImages, String name, Float price, String productDesc, String specs) {
         BigDecimal bd = BigDecimal.valueOf(price);
         Product product = new Product();
         product.setCoverImages(coverImages);
@@ -33,7 +33,8 @@ public class ProductService {
         product.setCreateTime(now);
         product.setUpdateTime(now);
         product.setIsDeleted(0);
-        return productMapper.create(product);
+        productMapper.create(product);
+        return product.getId();
     }
 
     public int update(Long id, String coverImages, String name, Float price, String productDesc, String specs) {
