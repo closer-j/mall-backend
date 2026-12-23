@@ -13,11 +13,11 @@ public interface ProductMapper {
     List<Product> getAll();
 
     @Select("select * from product where id = #{id} AND is_deleted = 0")
-    Product getById(@Param("id") long id);
+    Product getById(@Param("id") Long id);
 
     int create(@Param("product") Product product);
 
     int update(@Param("product") Product product);
 
-    int delete(@Param("id") long id, @Param("deleteTime") long deleteTime);
+    int delete(@Param("id") Long id, @Param("deleteTime") Long deleteTime);
 }

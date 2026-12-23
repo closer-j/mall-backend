@@ -13,21 +13,20 @@ public class ProductController {
 
     @RequestMapping("/product/create")
     public String create(@RequestParam("coverImages") String coverImages, @RequestParam("name") String name,
-                         @RequestParam("price") float price, @RequestParam("productDesc") String productDesc,
+                         @RequestParam("price") Float price, @RequestParam("productDesc") String productDesc,
                          @RequestParam("specs") String specs) {
         return 1 == productService.create(coverImages, name, price, productDesc, specs) ? "成功" : "失败";
     }
 
     @RequestMapping("/product/update")
-    public String update(@RequestParam("productId") long productId, @RequestParam("coverImages") String coverImages, @RequestParam("name") String name,
-                         @RequestParam("price") float price, @RequestParam("productDesc") String productDesc,
+    public String update(@RequestParam("productId") Long productId, @RequestParam("coverImages") String coverImages, @RequestParam("name") String name,
+                         @RequestParam("price") Float price, @RequestParam("productDesc") String productDesc,
                          @RequestParam("specs") String specs) {
         return 1 == productService.update(productId, coverImages, name, price, productDesc, specs) ? "成功" : "失败";
-
     }
 
     @RequestMapping("/product/delete")
-    public String delete(@RequestParam("productId") long productId) {
+    public String delete(@RequestParam("productId") Long productId) {
         return 1 == productService.delete(productId) ? "成功" : "失败";
     }
 }

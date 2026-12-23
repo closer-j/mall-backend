@@ -20,33 +20,32 @@ public class ProductController {
     private ProductService productService;
 
     @RequestMapping("/product/list")
-    public ProductListFeedVO getAll(){
-        List<Product> productList =  productService.getAll();
+    public ProductListFeedVO getAll() {
+        List<Product> productList = productService.getAll();
         List<ProductListVO> productListVOList = new ArrayList<>();
         ProductListFeedVO productListFeedVO = new ProductListFeedVO();
-        for (Product product:productList){
+        for (Product product : productList) {
             String coverImages = product.getCoverImages();
             String cover = coverImages.split("\\$")[0];
             ProductListVO productListVO = new ProductListVO();
             productListVO.setCover(cover);
             productListVO.setName(product.getName());
-            productListVO.setPrice(product.getPrice());
+            productListVO.setPrice(product.getPrice().floatValue());
             productListVO.setProductId(product.getId());
             productListVOList.add(productListVO);
         }
         productListFeedVO.setList(productListVOList);
-
         return productListFeedVO;
     }
 
     @RequestMapping("/product/info")
-    public ProductInfoVO getById(@RequestParam("productId") Long id){
+    public ProductInfoVO getById(@RequestParam("productId") Long id) {
         Product product = productService.getById(id);
         List<String> list = Arrays.stream(product.getCoverImages().split("\\$")).toList();
         ProductInfoVO productInfoVO = new ProductInfoVO();
         productInfoVO.setCoverImages(list);
         productInfoVO.setName(product.getName());
-        productInfoVO.setPrice(product.getPrice());
+        productInfoVO.setPrice(product.getPrice().floatValue());
         productInfoVO.setProductDesc(product.getProductDesc());
         productInfoVO.setSpecs(product.getSpecs());
         return productInfoVO;
