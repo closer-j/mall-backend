@@ -1,15 +1,10 @@
 package com.example.mall.app.domain;
 
+import lombok.Data;
+
 import java.util.List;
 
+@Data
 public class ProductListFeedVO {
     private List<ProductListVO> list;
-
-    public List<ProductListVO> getList() {
-        return list;
-    }
-
-    public void setList(List<ProductListVO> list) {
-        this.list = list;
-    }
 }
