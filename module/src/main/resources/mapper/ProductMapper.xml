@@ -3,13 +3,29 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.mall.module.mapper.ProductMapper">
 
-    <insert id="create">
-        INSERT INTO product (coverImages, name, price, productDesc, specs, create_time, update_time, is_deleted)
-        values (#{product.coverImages}, #{product.name}, #{product.price}, #{product.productDesc},
-                #{product.specs},
-                #{product.createTime},
-                #{product.updateTime},
-                #{product.isDeleted})
+    <insert id="create"
+            useGeneratedKeys="true"
+            keyProperty="product.id"
+            keyColumn="id">
+        INSERT INTO product(
+        <if test="product.coverImages != null and product.coverImages != ''">coverImages,</if>
+        <if test="product.name != null and product.name != ''">name,</if>
+        <if test="product.price != null">price,</if>
+        <if test="product.productDesc != null and product.productDesc != ''">productDesc,</if>
+        <if test="product.specs != null and product.specs != ''">specs,</if>
+        <if test="product.createTime != null">create_time,</if>
+        <if test="product.updateTime != null">update_time,</if>
+        is_deleted
+        )values (
+        <if test="product.coverImages != null and product.coverImages != ''">#{product.coverImages},</if>
+        <if test="product.name != null and product.name != ''">#{product.name},</if>
+        <if test="product.price != null">#{product.price},</if>
+        <if test="product.productDesc != null and product.productDesc != ''">#{product.productDesc},</if>
+        <if test="product.specs != null and product.specs != ''">#{product.specs},</if>
+        <if test="product.createTime != null">#{product.createTime},</if>
+        <if test="product.updateTime != null">#{product.updateTime},</if>
+        #{product.isDeleted}
+        )
     </insert>
 
     <update id="update">
