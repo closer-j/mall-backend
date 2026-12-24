@@ -40,13 +40,13 @@
             <if test="product.specs != null and product.specs != ''">specs = #{product.specs},</if>
             <if test="product.updateTime != null">update_time = #{product.updateTime},</if>
         </set>
-        WHERE id = #{product.id}
+        WHERE id = #{product.id} AND is_deleted = 0
     </update>
 
     <update id="delete">
         update product
         set is_deleted  = 1,
             update_time = #{deleteTime}
-        where id = #{id}
+        where id = #{id} AND is_deleted = 0
     </update>
 </mapper>

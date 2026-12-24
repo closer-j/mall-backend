@@ -41,6 +41,9 @@ public class ProductController {
     @RequestMapping("/product/info")
     public ProductInfoVO getById(@RequestParam("productId") Long id) {
         Product product = productService.getById(id);
+        if (product == null) {
+            return null;
+        }
         List<String> list = Arrays.stream(product.getCoverImages().split("\\$")).toList();
         ProductInfoVO productInfoVO = new ProductInfoVO();
         productInfoVO.setCoverImages(list);
