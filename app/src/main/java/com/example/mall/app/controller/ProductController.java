@@ -20,10 +20,17 @@ public class ProductController {
     private ProductService productService;
 
     @RequestMapping("/product/list")
-    public ProductListFeedVO getAll() {
-        List<Product> productList = productService.getAll();
-        List<ProductListVO> productListVOList = new ArrayList<>();
+    public ProductListFeedVO getAll(@RequestParam("page") Integer page) {
+        int pageSize = 10;
+        List<Product> productList = productService.getAll(page, pageSize);
         ProductListFeedVO productListFeedVO = new ProductListFeedVO();
+        if (productList.size() > pageSize) {
+            productList = productList.subList(0, pageSize);
+            productListFeedVO.setIsEnd(false);
+        } else {
+            productListFeedVO.setIsEnd(true);
+        }
+        List<ProductListVO> productListVOList = new ArrayList<>();
         for (Product product : productList) {
             String coverImages = product.getCoverImages();
             String cover = coverImages.split("\\$")[0];

@@ -9,8 +9,8 @@ import java.util.List;
 
 @Mapper
 public interface ProductMapper {
-    @Select("select * from product WHERE is_deleted = 0")
-    List<Product> getAll();
+    @Select("select * from product where is_deleted = 0 order by id asc limit #{offset},#{pageSize}")
+    List<Product> getAll(@Param("offset") int offset, @Param("pageSize") Integer pageSize);
 
     @Select("select * from product where id = #{id} AND is_deleted = 0")
     Product getById(@Param("id") Long id);
@@ -20,4 +20,7 @@ public interface ProductMapper {
     int update(@Param("product") Product product);
 
     int delete(@Param("id") Long id, @Param("deleteTime") Long deleteTime);
+
+    @Select("select count(*) from product where is_deleted = 0")
+    Long countValid();
 }

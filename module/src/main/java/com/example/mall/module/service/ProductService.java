@@ -13,8 +13,10 @@ public class ProductService {
     @Autowired
     private ProductMapper productMapper;
 
-    public List<Product> getAll() {
-        return productMapper.getAll();
+    public List<Product> getAll(Integer page, Integer pageSize) {
+        if (page == null || page < 1) page = 1;
+        int offset = (page - 1) * pageSize;
+        return productMapper.getAll(offset, pageSize + 1);
     }
 
     public Product getById(Long id) {
@@ -55,4 +57,15 @@ public class ProductService {
         long now = System.currentTimeMillis() / 1000;
         return productMapper.delete(id, now);
     }
+
+    public List<Product> consoleList(Integer page, Integer pageSize) {
+        if (page == null || page < 1) page = 1;
+        int offset = (page - 1) * pageSize;
+        return productMapper.getAll(offset, pageSize);
+    }
+
+    public Long countValid() {
+        return productMapper.countValid();
+    }
+
 }
